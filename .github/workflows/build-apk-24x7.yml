@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - feature/exchange-url-manager-update
 
 jobs:
   build-apk:
