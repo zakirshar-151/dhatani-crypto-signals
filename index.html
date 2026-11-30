@@ -418,6 +418,11 @@ button,input,select{max-width:100%}
 @media(max-width:520px){#dhataniAiFab{right:10px;bottom:76px}.dai-grid{grid-template-columns:1fr}.dai-msg{font-size:12px}#dhataniAiPanel{right:8px;bottom:72px;width:calc(100vw - 16px);height:calc(100vh - 92px);border-radius:16px}}
 </style>
 <style id="pump-alert-lifecycle-css">.pump-alert-status-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.pump-alert-status-tab{padding:9px 8px!important;border:1px solid #294663!important;border-radius:10px!important;background:#0b1e30!important;color:#dce8f3!important;font-size:10px!important;font-weight:900!important}.pump-alert-status-tab.active{border-color:#f4c64e!important;color:#f4c64e!important;background:#14273b!important}.pump-alert-status-tab.pending{color:#f4c64e}.pump-alert-status-tab.active-tab{color:#25d77f}.pump-alert-status-tab.closed-tab{color:#ff7180}.pump-lifecycle-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;font-size:9px;font-weight:950;border:1px solid #294663;background:#0b1e30;margin-top:7px}.pump-lifecycle-badge.pending{color:#f4c64e;border-color:#806820;background:rgba(244,198,78,.08)}.pump-lifecycle-badge.active{color:#25d77f;border-color:#1f7d56;background:rgba(37,215,127,.08)}.pump-lifecycle-badge.closed-win{color:#25d77f;border-color:#1f7d56;background:rgba(37,215,127,.08)}.pump-lifecycle-badge.closed-loss{color:#ff6575;border-color:#7d2938;background:rgba(255,94,112,.08)}.pump-alert-card.lifecycle-pending{border-color:#806820}.pump-alert-card.lifecycle-active{border-color:#1fbf78}.pump-alert-card.lifecycle-closed-win{border-color:#1f7d56}.pump-alert-card.lifecycle-closed-loss{border-color:#e45a5a}@media(max-width:650px){.pump-alert-status-tabs{grid-template-columns:1fr}.pump-alert-status-tab{font-size:9px!important}}</style>
+
+<style id="dhatani-exchange-url-manager-css">
+#dhataniExchangeUrlManager{margin:15px 0;padding:15px;border:1px solid #31506b;border-radius:15px;background:linear-gradient(180deg,#0d1b2c,#081523);color:#edf5ff}#dhataniExchangeUrlManager h3{margin:0 0 6px;font-size:16px}#dhataniExchangeUrlManager .eum-note{font-size:10px;line-height:1.5;color:#9bb0c5;margin:5px 0 11px}#dhataniExchangeUrlManager .eum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#dhataniExchangeUrlManager label{display:block;color:#9bb0c5;font-size:10px;margin:0 0 4px}#dhataniExchangeUrlManager input,#dhataniExchangeUrlManager select{width:100%;min-width:0;background:#071321;color:#edf5ff;border:1px solid #294967;border-radius:8px;padding:10px;font:inherit;font-size:11px}#dhataniExchangeUrlManager .eum-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}#dhataniExchangeUrlManager button{font-size:10px;padding:8px 10px}#dhataniExchangeUrlManager .eum-output{margin-top:10px;padding:10px;border:1px solid #294967;border-radius:9px;background:#071321;min-height:42px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.5 ui-monospace,monospace;color:#b9d0e4}#dhataniExchangeUrlManager .eum-status{font-size:10px;margin-top:7px;color:#f4c64e}#dhataniExchangeUrlManager .eum-full{grid-column:1/-1}@media(max-width:650px){#dhataniExchangeUrlManager .eum-grid{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
 <header><div class="brand"><div class="logo">DC</div><div><h1>Dhatani Crypto Signals Pro · V10 ADAPTIVE TOP-100</h1><p>Accuracy V2 · Market scanner · Auto signals</p></div></div><div class="online"><span class="dot"></span>ENGINE READY</div></header>
@@ -733,6 +738,21 @@ button,input,select{max-width:100%}
   <div class="ai-agent-note">
     Default workflow is PAPER/TEST until you explicitly choose LIVE in the Cloud Bot panel. The page does not store Binance API secrets.
   </div>
+</section>
+
+
+<section class="panel admin-only" id="dhataniExchangeUrlManager">
+  <div class="head"><h3>🔗 Exchange URL Manager</h3><span class="tag neutral" id="eumState">NOT CONNECTED</span></div>
+  <div class="eum-note">Website URL aur public REST/WebSocket URL yahan save karke test karein. Website URL ko open kiya ja sakta hai; REST URL se JSON data read hoga (agar exchange CORS allow kare); WebSocket URL live messages receive karega. Private API keys/secret is HTML mein paste na karein.</div>
+  <div class="eum-grid">
+    <div><label for="eumExchange">Exchange</label><select id="eumExchange" onchange="eumLoadSelected()"><option>Binance</option><option>MEXC</option><option>Bybit</option><option>Bitget</option><option>OKX</option><option>Custom</option></select></div>
+    <div><label for="eumWebsite">Website URL</label><input id="eumWebsite" type="url" placeholder="https://www.exchange.com"></div>
+    <div class="eum-full"><label for="eumRest">REST / API URL (public endpoint)</label><input id="eumRest" type="url" placeholder="https://api.exchange.com/api/v3/ticker/price?symbol=BTCUSDT"></div>
+    <div class="eum-full"><label for="eumWs">WebSocket URL (optional)</label><input id="eumWs" type="url" placeholder="wss://stream.exchange.com/ws/btcusdt@ticker"></div>
+  </div>
+  <div class="eum-actions"><button class="primary" onclick="eumSave()">💾 Save URLs</button><button onclick="eumOpenWebsite()">🌐 Open Website</button><button onclick="eumTestRest()">🧪 Test REST Data</button><button onclick="eumConnectWs()">📡 Connect WebSocket</button><button onclick="eumDisconnectWs()">⏹ Disconnect</button></div>
+  <div class="eum-status" id="eumStatus">Choose an exchange and paste its public URLs.</div>
+  <pre class="eum-output" id="eumOutput">Exchange response data will appear here.</pre>
 </section>
 
 <section class="panel admin-only" id="cloudBotPanel" style="margin-top:15px">
@@ -7845,4 +7865,22 @@ refreshPumpAlertLivePrices=async function(){
   }catch(e){}
 };
 </script>
+
+<script id="dhatani-exchange-url-manager-js">
+(function(){
+ const KEY='dhatani_exchange_url_manager_v1';let socket=null,wsTimer=null;
+ const $e=id=>document.getElementById(id);
+ const defaults={Binance:{website:'https://www.binance.com',rest:'https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT',ws:'wss://stream.binance.com:9443/ws/btcusdt@ticker'},MEXC:{website:'https://www.mexc.com',rest:'https://api.mexc.com/api/v3/ticker/price?symbol=BTCUSDT',ws:'wss://wbs.mexc.com/ws'},Bybit:{website:'https://www.bybit.com',rest:'https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT',ws:'wss://stream.bybit.com/v5/public/linear'},Bitget:{website:'https://www.bitget.com',rest:'https://api.bitget.com/api/v2/spot/market/tickers?symbol=BTCUSDT',ws:'wss://ws.bitget.com/v2/ws/public'},OKX:{website:'https://www.okx.com',rest:'https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT',ws:'wss://ws.okx.com:8443/ws/v5/public'}};
+ function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+ function say(msg,state){if($e('eumStatus'))$e('eumStatus').textContent=msg;if($e('eumState')){$e('eumState').textContent=state||'READY';$e('eumState').className='tag '+((state==='CONNECTED'||state==='SAVED')?'bull':'neutral')}}
+ window.eumLoadSelected=function(){const n=$e('eumExchange')?.value||'Binance',all=read(),v=all[n]||defaults[n]||{};if($e('eumWebsite'))$e('eumWebsite').value=v.website||'';if($e('eumRest'))$e('eumRest').value=v.rest||'';if($e('eumWs'))$e('eumWs').value=v.ws||'';say('Loaded '+n+' URL settings.','READY')};
+ window.eumSave=function(){const n=$e('eumExchange')?.value||'Custom',v={website:($e('eumWebsite')?.value||'').trim(),rest:($e('eumRest')?.value||'').trim(),ws:($e('eumWs')?.value||'').trim(),updatedAt:new Date().toISOString()};try{for(const [k,u] of Object.entries(v)){if(['website','rest'].includes(k)&&u&& !/^https?:\/\//i.test(u))throw Error(k+' URL must start with http:// or https://');if(k==='ws'&&u&&!/^wss?:\/\//i.test(u))throw Error('WebSocket URL must start with ws:// or wss://')}const all=read();all[n]=v;localStorage.setItem(KEY,JSON.stringify(all));say(n+' URLs saved on this device.','SAVED')}catch(e){say('Save failed: '+e.message,'ERROR')}};
+ window.eumOpenWebsite=function(){const u=($e('eumWebsite')?.value||'').trim();if(!/^https?:\/\//i.test(u)){say('Enter a valid website URL first.','ERROR');return}window.open(u,'_blank','noopener,noreferrer')};
+ window.eumTestRest=async function(){const u=($e('eumRest')?.value||'').trim();if(!/^https?:\/\//i.test(u)){say('Enter a valid REST URL first.','ERROR');return}say('Requesting public endpoint…','CHECKING');try{const r=await fetch(u,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});const t=await r.text();let out;try{out=JSON.stringify(JSON.parse(t),null,2)}catch(e){out=t}if($e('eumOutput'))$e('eumOutput').textContent='HTTP '+r.status+' '+r.statusText+'\n'+out.slice(0,12000);say(r.ok?'REST endpoint responded successfully.':'REST returned HTTP '+r.status+'. Check endpoint and CORS. ',r.ok?'CONNECTED':'ERROR')}catch(e){if($e('eumOutput'))$e('eumOutput').textContent=String(e);say('REST request failed. This may be a CORS restriction or an invalid endpoint: '+e.message,'ERROR')}};
+ window.eumDisconnectWs=function(){if(wsTimer){clearTimeout(wsTimer);wsTimer=null}if(socket){try{socket.close()}catch(e){}socket=null}say('WebSocket disconnected.','READY')};
+ window.eumConnectWs=function(){const u=($e('eumWs')?.value||'').trim();if(!/^wss?:\/\//i.test(u)){say('Enter a valid WebSocket URL first.','ERROR');return}eumDisconnectWs();say('Connecting WebSocket…','CHECKING');try{socket=new WebSocket(u);socket.onopen=()=>say('WebSocket connected. Waiting for exchange messages…','CONNECTED');socket.onmessage=e=>{let data=e.data;try{data=JSON.stringify(JSON.parse(e.data),null,2)}catch(_){}if($e('eumOutput'))$e('eumOutput').textContent=String(data).slice(0,12000)};socket.onerror=()=>say('WebSocket error. Some exchanges require a subscribe message or browser access may be restricted.','ERROR');socket.onclose=e=>say('WebSocket closed (code '+e.code+').','READY');}catch(e){say('WebSocket failed: '+e.message,'ERROR')}};
+ document.addEventListener('DOMContentLoaded',()=>{try{eumLoadSelected()}catch(e){}});
+})();
+</script>
+
 </body></html>
